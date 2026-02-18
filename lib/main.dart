@@ -38,19 +38,25 @@ class _MyHomePageState extends State<MyHomePage> {
   int index = 0;
   bool showAnswer = false;
 
-  void _nextWord() {
+  void _toggleCard() {
     setState(() {
-      index++;
-      if (index >= words.length) {
-        index = 0;
+
+      if (!showAnswer) {
+        showAnswer = true;
+      } else {
+        showAnswer = false;
+        index++;
+        if (index >= words.length) index = 0;
       }
-      showAnswer = false;
+
     });
   }
 
-  void _toggleCard() {
+  void _previousWord() {
     setState(() {
-      showAnswer = !showAnswer;
+      index--;
+      if (index < 0) index = words.length - 1;
+      showAnswer = false;
     });
   }
 
@@ -59,37 +65,52 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
+        centerTitle: true,
+        backgroundColor: Colors.deepPurple,
       ),
-      body: Center(
-        child: GestureDetector(
-          onTap: _toggleCard,
-          child: Container(
-            width: 250,
-            height: 180,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: const [
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black12,
-                )
-              ],
-            ),
-            child: Center(
-              child: Text(
-                showAnswer
-                    ? words[index]["jp"]!
-                    : words[index]["en"]!,
-                style: const TextStyle(fontSize: 36),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF6A11CB), Color(0xFF2575FC)],
+          ),
+        ),
+        child: Center(
+          child: GestureDetector(
+            onTap: _toggleCard,
+            child: Container(
+              width: 280,
+              height: 200,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 20,
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Text(
+                  showAnswer
+                      ? words[index]["jp"]!
+                      : words[index]["en"]!,
+                  style: const TextStyle(
+                    fontSize: 40,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ),
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _nextWord,
-        child: const Icon(Icons.arrow_forward),
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: Colors.deepPurple,
+        onPressed: _previousWord,
+        icon: const Icon(Icons.arrow_back),
+        label: const Text("戻る"),
       ),
     );
   }
